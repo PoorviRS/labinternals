@@ -16,27 +16,26 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat 'python app.py'
+               bat 'C:\\Users\\student\\AppData\\Local\\Programs\\Python\\Python313\\python.exe'
             }
         }
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat 'dir'
-                bat 'docker build -t localhost:5000/abh-app:%BUILD_NUMBER% .'
+                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
-                bat 'docker push localhost:5000/abh-app:%BUILD_NUMBER%'
-            }
+                bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
+                  }
         }
     }
 
     post {
         success {
-            echo 'Pipeline completed successfully!'
+            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
         }
     }
 }
